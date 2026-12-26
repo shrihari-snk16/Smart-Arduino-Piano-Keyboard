@@ -93,6 +93,18 @@ Allows users to record their own musical sequences and replay the recorded tunes
 
 ---
 
+## 🎬 Project Demonstration
+
+Watch our Smart Arduino Piano Keyboard in action! 🎹
+
+Experience all three operating modes:
+
+- 🎵 Manual Piano Play
+- 💾 SD Card Music Player
+- ⏺️ Auto Recording & Playback
+
+▶️ **[Watch Project Demonstration Video](./Smart%20Arduino%20Based%20Electronics%20Piano.mp4)**
+
 💻 Technologies & Concepts
 
 - Arduino Programming

@@ -103,7 +103,7 @@ Experience all three operating modes:
 - 💾 SD Card Music Player
 - ⏺️ Auto Recording & Playback
 
-▶️ [Watch Project Demonstration Video](./Smart%20Arduino%20Based%20Electronics%20Piano.mp4)
+▶️ [Watch Project Demonstration](https://raw.githubusercontent.com/shrihari-snk16/Smart-Arduino-Piano-Keyboard/refs/heads/main/Smart%20Arduino%20Based%20Electronics%20Piano.mp4)
 
 💻 Technologies & Concepts
 

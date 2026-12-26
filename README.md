@@ -1,133 +1,154 @@
 🎹 Smart Arduino Piano Keyboard
 
-An interactive electronic piano keyboard built around the Arduino Nano
-(ATmega328P). 
+An interactive Smart Electronic Piano Keyboard developed using Arduino Nano (ATmega328P), featuring three operating modes: Manual Play, SD Card Music Player, and Auto Recording & Playback.
 
-The project brings together musical input, preset-song
-playback, and user-created tune recording in one compact embedded
-system.
-> Developed as an **ENTC Project-Based Learning (PBL) project --
-> Semester 3.
+This project combines microcontroller programming, audio interfacing, user-input handling, and hardware-software integration to create a compact electronic musical instrument.
+
+ENTC Project-Based Learning (PBL) – Semester 3
+
+---
 
 ✨ Features
-The keyboard supports three operating modes:
-Manual Play -- Play seven musical notes: C, D, E, F, G, A, and
-B.
 
-1.SD Card Player -- Play preset songs stored on a microSD card.
-2.Auto Recording & Playback -- Record user-created musical
-3.sequences and play them back.
+- 🎵 Manual Piano Play: Play seven musical notes (C, D, E, F, G, A, B).
+- 💾 SD Card Music Player: Play preset songs stored on a microSD card.
+- ⏺️ Auto Recording & Playback: Record and replay user-created musical sequences.
+- 📟 LCD Interface: 16×2 I2C LCD for displaying menus and system information.
+- 🔊 Audio Output: DFPlayer Mini and speaker integration.
+- 🎛️ Push-Button Controls: Interactive user input and mode selection.
 
-Additional features include:
-16×2 LCD with I2C for menu and status information.
-Push-button controls for user input and mode selection.
-DFPlayer Mini and speaker for audio playback.
-Passive buzzer for note generation.
+---
 
-🎬 Project Demonstration Video
-Watch the project demonstration to see the three operating modes in action:
-▶ Watch the Smart Arduino Piano Keyboard Demo
-Replace `YOUR_VIDEO_LINK_HERE` with your shareable video URL.
+🎬 Project Demonstration
+
+Watch our Smart Arduino Piano Keyboard in action! 🎹
+
+Experience all three operating modes:
+
+- 🎵 Manual Piano Play
+- 💾 SD Card Music Player
+- ⏺️ Auto Recording & Playback
+
+▶️ "Watch Project Demonstration Video" (YOUR_VIDEO_LINK_HERE)
+
+---
+
 🧰 Hardware Components
+
+Component| Description
+Arduino Nano| ATmega328P microcontroller
+DFPlayer Mini| Audio playback module
+16×2 LCD with I2C| Display interface
+Push Buttons| User input controls
+Passive Buzzer| Musical note generation
+microSD Card| Audio file storage
+4Ω, 3W Speaker| Audio output
+Supporting Components| Resistors, wires and power supply
+
 ---
-Component                           Purpose
+
+⚙️ System Architecture
+
+The Arduino Nano acts as the central controller, processing user inputs, managing operating modes, updating the LCD, and coordinating the audio-related components.
+             +-------------------+
+             |   Push Buttons    |
+             +---------+---------+
+                       |
+                       v
++-------------+  +-----+------+  +----------------+
+| 16×2 I2C LCD|<->| Arduino   |->| Passive Buzzer |
+|             |  | Nano      |  +----------------+
++-------------+  | ATmega328P|
+                 +-----+------+
+                       |
+                       v
+                +------+------+
+                | DFPlayer    |
+                | Mini        |
+                +------+------+
+                       |
+                       v
+                +------+------+
+                | microSD Card|
+                | & Speaker   |
+                +-------------+
+
+Conceptual system architecture. Refer to the actual circuit for exact wiring.
+
 ---
-Arduino Nano (ATmega328P)           Main microcontroller
-16×2 LCD with I2C                   Menu and status display
-DFPlayer Mini                       Audio and preset-song playback
-Passive buzzer                      Musical note output
-Push buttons                        User input and control
-microSD card                        Stores preset audio files
-4Ω, 3W speaker                      Audio output
-Resistors, capacitors and power     Supporting circuit components
-supply
 
-⚙️ System Overview
-The Arduino Nano acts as the central controller. It reads button inputs,
-manages the selected operating mode, updates the LCD, and coordinates
-the sound-related components.
-                 +----------------------+
-                 |   Push-Button Inputs |
-                 +----------+-----------+
-                            |
-                            v
-+----------------+   +------+-------+   +------------------+
-| 16×2 I2C LCD   |<->| Arduino Nano |-->| Passive Buzzer   |
-| Menu / Status  |   |  ATmega328P  |   +------------------+
-+----------------+   +------+-------+
-                            |
-                            v
-                     +------+-------+
-                     | DFPlayer Mini|
-                     +------+-------+
-                            |
-                            v
-                     +------+-------+
-                     | microSD Card |
-                     | & 4Ω Speaker |
-                     +--------------+
+🎹 Operating Modes
 
-Conceptual block diagram; refer to the actual circuit and source code
-for exact wiring and signal connections.
-🕹️ Operating Modes
+1. Manual Play Mode
 
-1. Manual Play
-Use the seven musical keys to play notes from C to B.
-2. SD Card Player
-Select and play preset songs stored on the microSD card through the
-DFPlayer Mini and speaker.
-3. Auto Recording & Playback
-Record a sequence of user-created musical notes and replay the recorded
-sequence.
-🧠 Concepts Demonstrated
+Allows users to play seven musical notes (C, D, E, F, G, A, B) using push buttons.
 
-Arduino programming and embedded C/C++ fundamentals
-ATmega328P microcontroller-based system design
-Push-button input handling
-LCD interfacing using I2C
-Audio-module and speaker interfacing
-Integration of multiple hardware peripherals
-Hardware--software integration, testing and troubleshooting
+2. SD Card Player Mode
+
+Plays preset musical tracks stored on a microSD card through the DFPlayer Mini audio module.
+
+3. Auto Recording & Playback Mode
+
+Allows users to record their own musical sequences and replay the recorded tunes.
+
+---
+
+💻 Technologies & Concepts
+
+- Arduino Programming
+- Embedded C/C++
+- ATmega328P Microcontroller
+- Digital Input/Output
+- I2C Communication
+- LCD Interfacing
+- Audio Module Interfacing
+- Hardware-Software Integration
+- Embedded System Design
+- Circuit Testing and Troubleshooting
+
+---
 
 🚀 Getting Started
-To reproduce the project:
-Gather the hardware components listed above.
-Refer to the project circuit diagram and source code for the exact
-pin connections.
-Assemble the circuit and check the power connections.
-Prepare the microSD card with the audio files required by the
-project.
-Upload the Arduino sketch to the Arduino Nano.
-Power the system and use the push buttons and LCD menu to explore
-the three modes.
-Note: The exact wiring, audio-file naming requirements, library
-dependencies, and upload settings should be documented alongside the
-source code when those project files are added to this repository.
-📁 Suggested Repository Structure
 
-Smart-Arduino-Piano-Keyboard/
-├── README.md
-├── src/
-│   └── piano_keyboard.ino
-├── circuit/
-│   └── circuit_diagram.png
-├── media/
-│   └── project_photos/
-└── docs/
-    └── project_documentation.pdf
+1. Gather all the required hardware components.
+2. Assemble the circuit according to the project circuit diagram.
+3. Connect the LCD, push buttons, DFPlayer Mini, buzzer, and speaker.
+4. Prepare the microSD card with the required audio files.
+5. Upload the Arduino program to the Arduino Nano.
+6. Power on the system and explore all three operating modes.
 
-The structure above is a suggested organization. Add the folders and
-files as they become available.
-👥 Team
-Shrihari Kulkarni
-Aryan Kadam
-🎯 Project Outcome
-This project provided practical experience in building an interactive
-embedded system by combining microcontroller programming, user inputs,
-display interfacing, audio playback, and hardware integration.
+Refer to the actual source code for pin configurations, library dependencies, and audio-file requirements.
+
 ---
-⭐ If you find this project interesting, consider starring the
-repository! 
-Embedded Systems · Arduino · Electronics ·
-Microcontroller Interfacing
 
+🎯 Project Outcomes
+
+Through this project, we gained practical experience in:
+
+- Designing an interactive embedded system.
+- Programming Arduino-based microcontrollers.
+- Interfacing multiple electronic peripherals.
+- Integrating audio playback and user-input systems.
+- Understanding hardware-software communication.
+- Testing, debugging, and troubleshooting electronic circuits.
+
+---
+
+👥 Project Team
+
+- Shrihari Kulkarni
+- Aryan Kadam
+
+---
+
+⭐ Acknowledgement
+
+Developed as part of the Electronics and Telecommunication Engineering (ENTC) Project-Based Learning (PBL) curriculum.
+
+If you find this project interesting, don't forget to ⭐ star this repository!
+
+Built with ❤️ and Arduino.
+
+---
+
+Domain: Embedded Systems | Arduino | Electronics | Microcontroller Interfacing
